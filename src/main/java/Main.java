@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 
@@ -12,12 +13,15 @@ public class Main {
     Socket clientSocket = null;
     int port = 6379;
     try {
-      serverSocket = new ServerSocket(port);
+      serverSocket = new ServerSocket();
       // // Since the tester restarts your program quite often, setting SO_REUSEADDR
       // // ensures that we don't run into 'Address already in use' errors
       serverSocket.setReuseAddress(true);
+      serverSocket.bind(new InetSocketAddress(port));
       // // Wait for connection from client.
       clientSocket = serverSocket.accept();
+      clientSocket.getInputStream().read(new byte[1024]);
+      clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
     } catch (IOException e) {
       System.out.println("IOException: " + e.getMessage());
     } finally {
