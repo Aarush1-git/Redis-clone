@@ -3,6 +3,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 public class Main {
   public static void main(String[] args){
 
@@ -14,7 +15,7 @@ public class Main {
          // Wait for connection from client.
          while(true){
           clientSocket = serverSocket.accept();
-          new Thread(()-> handleClient(client)).start();
+          new Thread(()-> handleClient(clientSocket)).start();
          }
        } catch (IOException e) {
          System.out.println("IOException: " + e.getMessage());
@@ -27,9 +28,8 @@ public class Main {
            System.out.println("IOException: " + e.getMessage());
          }
        }
-
-      //handle client
-      private static void handleClient(Socket client){
+  }
+  private static void handleClient(Socket client){
         try(client){
           InputStream in = client.getInputStream();
           OutputStream out = client.getOutputStream();
@@ -42,6 +42,5 @@ public class Main {
         }catch(IOException e){
           System.out.println("Error: " + e.getMesage());
         }
-      }
   }
 }
