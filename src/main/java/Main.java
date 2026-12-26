@@ -40,7 +40,7 @@ public class Main {
             out.flush();
           }
         }catch(IOException e){
-          System.out.println("Error: " + e.getMesage());
+          System.out.println("Error: " + e.getMessage());
         }
   }
 }
